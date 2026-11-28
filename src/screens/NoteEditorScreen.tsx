@@ -794,10 +794,6 @@ export default function NoteEditorScreen({ navigation, route }: Props) {
       } else {
         addNote(noteData);
       }
-      
-      // Trigger sync in background
-      const { SyncService } = require('../services/SyncService');
-      SyncService.syncNotes();
 
       isSavingRef.current = true;
       Alert.alert("Успех", "Заметка сохранена!", [
@@ -849,7 +845,7 @@ export default function NoteEditorScreen({ navigation, route }: Props) {
           title, content, audioUri: audioUri || undefined, hasAudio: !!audioUri,
           hasReminder: !!reminderDate, reminderDate: reminderDate?.toISOString(),
           ringtoneUri: ringtoneUri || undefined, imageUri: imageUri || undefined,
-          category, isSecret, attachments, tags
+          category, isSecret, attachments, tags: finalTags
         };
         if (noteId) updateNote(noteId, noteData);
         else addNote(noteData);
