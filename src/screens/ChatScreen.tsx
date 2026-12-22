@@ -477,6 +477,28 @@ export default function ChatScreen() {
     }
   };
 
+  const handleClearChat = () => {
+    const doClear = () => {
+      clearHistory();
+      setInputText('');
+      inputTextRef.current = '';
+      setPendingImageUri(null);
+      setPendingAudioUri(null);
+    };
+
+    if (Platform.OS === 'web') {
+      if (typeof window !== 'undefined' && window.confirm(t('chat.clear_chat_confirm'))) {
+        doClear();
+      }
+      return;
+    }
+
+    Alert.alert(t('chat.clear_chat'), t('chat.clear_chat_confirm'), [
+      { text: t('common.cancel'), style: 'cancel' },
+      { text: t('chat.clear_chat'), style: 'destructive', onPress: doClear },
+    ]);
+  };
+
   const renderTextWithLinks = (text: string, textStyle: any) => {
     if (!text) return null;
     const urlRegex = /(https?:\/\/[^\s]+)/g;
@@ -553,6 +575,9 @@ export default function ChatScreen() {
                 : (!openRouterKey ? 'OpenRouter (Gemini Flash Cloud)' : `OpenRouter (${selectedOpenRouterModel?.split('/').pop() || 'Flash'})`)}
           </Text>
         </View>
+        <TouchableOpacity onPress={handleClearChat} style={{ paddingHorizontal: 6, paddingVertical: 2 }} accessibilityLabel={t('chat.clear_chat')} accessibilityRole="button">
+          <Ionicons name="trash-outline" size={18} color={colors.textMuted} />
+        </TouchableOpacity>
         <TouchableOpacity onPress={() => (navigation as any).navigate('Settings')} style={{ paddingHorizontal: 6, paddingVertical: 2 }}>
           <Text style={{ fontSize: 12, color: colors.primary, fontWeight: '600' }}>{t('tabs.settings')}</Text>
         </TouchableOpacity>
