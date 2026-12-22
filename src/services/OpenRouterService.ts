@@ -2,7 +2,7 @@ import * as FileSystem from 'expo-file-system';
 import { API_URL } from '../config';
 import { useSettingsStore } from '../store/useSettingsStore';
 
-const CHEAPEST_MODEL = 'google/gemini-2.5-flash';
+const CHEAPEST_MODEL = 'google/gemini-3.1-flash-lite';
 
 export class OpenRouterService {
   private static getModel(hasCustomKey: boolean): string {

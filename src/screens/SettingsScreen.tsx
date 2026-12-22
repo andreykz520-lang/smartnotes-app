@@ -273,7 +273,7 @@ export default function SettingsScreen() {
     setGigaChatKey(localGigaChatKey.trim());
     setOpenRouterKey(localOpenRouterKey.trim());
     if (!localOpenRouterKey.trim()) {
-      setSelectedOpenRouterModel('google/gemini-2.5-flash');
+      setSelectedOpenRouterModel('google/gemini-3.1-flash-lite');
     }
     setProxyUrl(finalProxy);
     if (!silent) {
@@ -1098,22 +1098,22 @@ export default function SettingsScreen() {
             <Text style={[styles.description, { fontWeight: 'bold', marginTop: spacing.sm }]}>Модель Google Gemini</Text>
             <View style={{ flexDirection: 'row', gap: 6, marginVertical: 6 }}>
               {[
-                { id: 'gemini-2.5-flash', name: '2.5 Flash', tag: 'Флагман' },
+                { id: 'gemini-3.1-flash-lite', name: '3.1 Flash Lite', tag: 'Выгодная' },
                 { id: 'gemini-2.0-flash', name: '2.0 Flash', tag: 'Базовая' },
               ].map(m => (
                 <TouchableOpacity
                   key={m.id}
                   style={[
                     styles.proxyModeButton,
-                    (selectedGeminiModel === m.id || (!selectedGeminiModel && m.id === 'gemini-2.5-flash')) && styles.proxyModeButtonActive,
+                    (selectedGeminiModel === m.id || (!selectedGeminiModel && m.id === 'gemini-3.1-flash-lite')) && styles.proxyModeButtonActive,
                     { flex: 1, paddingVertical: 8 }
                   ]}
                   onPress={() => setSelectedGeminiModel(m.id)}
                 >
-                  <Text style={[styles.proxyModeText, (selectedGeminiModel === m.id || (!selectedGeminiModel && m.id === 'gemini-2.5-flash')) && styles.proxyModeTextActive]}>
+                  <Text style={[styles.proxyModeText, (selectedGeminiModel === m.id || (!selectedGeminiModel && m.id === 'gemini-3.1-flash-lite')) && styles.proxyModeTextActive]}>
                     {m.name}
                   </Text>
-                  <Text style={{ fontSize: 10, color: (selectedGeminiModel === m.id || (!selectedGeminiModel && m.id === 'gemini-2.5-flash')) ? '#fff' : colors.textMuted }}>
+                  <Text style={{ fontSize: 10, color: (selectedGeminiModel === m.id || (!selectedGeminiModel && m.id === 'gemini-3.1-flash-lite')) ? '#fff' : colors.textMuted }}>
                     {m.tag}
                   </Text>
                 </TouchableOpacity>
@@ -1226,7 +1226,7 @@ export default function SettingsScreen() {
               <>
                 <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginVertical: 6 }}>
                   {[
-                    { id: 'google/gemini-2.5-flash', name: 'Gemini 2.5 Flash' },
+                    { id: 'google/gemini-3.1-flash-lite', name: 'Gemini 3.1 Flash Lite' },
                     { id: 'google/gemini-2.0-flash-001', name: 'Gemini 2.0 Flash' },
                     { id: 'deepseek/deepseek-chat', name: 'DeepSeek V3' },
                     { id: 'meta-llama/llama-3.3-70b-instruct', name: 'Llama 3.3' },
@@ -1235,12 +1235,12 @@ export default function SettingsScreen() {
                       key={m.id}
                       style={[
                         styles.proxyModeButton,
-                        (selectedOpenRouterModel === m.id || (!selectedOpenRouterModel && m.id === 'google/gemini-2.5-flash')) && styles.proxyModeButtonActive,
+                        (selectedOpenRouterModel === m.id || (!selectedOpenRouterModel && m.id === 'google/gemini-3.1-flash-lite')) && styles.proxyModeButtonActive,
                         { flexGrow: 1, minWidth: '45%', paddingVertical: 8 }
                       ]}
                       onPress={() => setSelectedOpenRouterModel(m.id)}
                     >
-                      <Text style={[styles.proxyModeText, (selectedOpenRouterModel === m.id || (!selectedOpenRouterModel && m.id === 'google/gemini-2.5-flash')) && styles.proxyModeTextActive]}>
+                      <Text style={[styles.proxyModeText, (selectedOpenRouterModel === m.id || (!selectedOpenRouterModel && m.id === 'google/gemini-3.1-flash-lite')) && styles.proxyModeTextActive]}>
                         {m.name}
                       </Text>
                     </TouchableOpacity>

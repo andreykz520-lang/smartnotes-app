@@ -40,9 +40,9 @@ export const useSettingsStore = create<SettingsState>()(
       gigaChatKey: null,
       openRouterKey: null,
       activeAiProvider: 'openrouter',
-      selectedGeminiModel: 'gemini-2.5-flash',
+      selectedGeminiModel: 'gemini-3.1-flash-lite',
       selectedGigaChatModel: 'GigaChat',
-      selectedOpenRouterModel: 'google/gemini-2.5-flash',
+      selectedOpenRouterModel: 'google/gemini-3.1-flash-lite',
       proxyUrl: null,
       pinCode: null,
       isAutoSyncEnabled: false,
@@ -57,8 +57,8 @@ export const useSettingsStore = create<SettingsState>()(
       setSelectedGigaChatModel: (model) => set({ selectedGigaChatModel: model }),
       setSelectedOpenRouterModel: (model) => {
         const clean = (model || '').toLowerCase().includes('kimi') || (model || '').toLowerCase().includes('moonshot')
-          ? 'google/gemini-2.5-flash'
-          : (model || 'google/gemini-2.5-flash');
+          ? 'google/gemini-3.1-flash-lite'
+          : (model || 'google/gemini-3.1-flash-lite');
         set({ selectedOpenRouterModel: clean });
       },
       setProxyUrl: (url) => set({ proxyUrl: url }),
@@ -72,7 +72,7 @@ export const useSettingsStore = create<SettingsState>()(
       onRehydrateStorage: () => (state) => {
         if (state) {
           if (!state.openRouterKey || state.selectedOpenRouterModel?.toLowerCase().includes('kimi') || state.selectedOpenRouterModel?.toLowerCase().includes('moonshot')) {
-            state.selectedOpenRouterModel = 'google/gemini-2.5-flash';
+            state.selectedOpenRouterModel = 'google/gemini-3.1-flash-lite';
           }
         }
       },

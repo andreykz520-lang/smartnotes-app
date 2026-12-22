@@ -14,7 +14,7 @@ export class GeminiService {
   }
 
   private static getModel(): string {
-    return useSettingsStore.getState().selectedGeminiModel || 'gemini-2.5-flash';
+    return useSettingsStore.getState().selectedGeminiModel || 'gemini-3.1-flash-lite';
   }
 
   static async sendMessage(apiKey: string, proxyUrl: string | null, messages: {role: string, content: string, imageUri?: string, audioUri?: string}[]): Promise<string | null> {
@@ -170,7 +170,7 @@ ${audioUri ? 'К заметке прикреплено аудио-сообщен
         method: "POST",
         headers,
         body: JSON.stringify({
-          model: "google/gemini-2.5-flash",
+          model: "google/gemini-3.1-flash-lite",
           messages: [{
             role: "user",
             content: [
