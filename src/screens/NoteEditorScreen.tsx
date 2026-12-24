@@ -202,10 +202,9 @@ export default function NoteEditorScreen({ navigation, route }: Props) {
       return;
     }
     try {
-      const isElectron = typeof window !== 'undefined' && (
-        Boolean((window as any).process?.versions?.electron) ||
-        navigator.userAgent.toLowerCase().includes('electron')
-      );
+      const userAgent = typeof navigator !== 'undefined' && typeof navigator.userAgent === 'string' ? navigator.userAgent : '';
+      const isElectron = Boolean((typeof window !== 'undefined' && (window as any).process?.versions?.electron)) ||
+        userAgent.toLowerCase().includes('electron');
 
       const SpeechRecognition = typeof window !== 'undefined'
         ? ((window as any).SpeechRecognition || (window as any).webkitSpeechRecognition)

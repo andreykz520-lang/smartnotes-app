@@ -1384,7 +1384,7 @@ export default function SettingsScreen() {
           SmartNotes AI
         </Text>
         <Text style={{ fontSize: 12, color: colors.textMuted, opacity: 0.8, marginTop: 4 }}>
-          Версия {Application.nativeApplicationVersion || '1.0.7'} (сборка {Application.nativeBuildVersion || '8'})
+          Версия {Application.nativeApplicationVersion || '1.0.8'} (сборка {Application.nativeBuildVersion || '9'})
         </Text>
       </View>
 
